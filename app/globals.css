@@ -53,7 +53,57 @@ canvas {
   line-height: 1.35;
 }
 
+.hud .status-line {
+  margin-bottom: 0.35rem;
+}
+
+.hud .status-alert {
+  color: #ff8a8a;
+}
+
+.hud .status-watch {
+  color: #ffc66d;
+}
+
+.hud .meter {
+  height: 0.48rem;
+  margin-bottom: 0.45rem;
+  border: 1px solid rgba(87, 199, 255, 0.5);
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.hud .meter-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #55e788 0%, #f4e477 60%, #ff9f59 100%);
+  transition: width 0.08s linear;
+}
+
+.hud .meter-fill-alert {
+  background: #ff4d4d;
+}
+
+.hud .noise-indicator {
+  color: #ffc66d;
+  font-weight: 700;
+}
+
+.hud .wrench-readout {
+  margin-bottom: 0.5rem;
+  padding: 0.4rem 0.45rem;
+  border: 1px solid rgba(87, 199, 255, 0.35);
+  border-radius: 0.35rem;
+  background: rgba(0, 0, 0, 0.28);
+  font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  line-height: 1.3;
+  white-space: pre-wrap;
+}
+
 .hud button {
+  margin-top: 0.45rem;
   border: 1px solid var(--accent);
   border-radius: 0.35rem;
   background: transparent;

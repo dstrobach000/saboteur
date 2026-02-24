@@ -1,0 +1,17 @@
+# Blender MTL File: 'Main_model.blend'
+# Material Count: 1
+
+newmtl mainMaterial
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.600000 0.600000 0.600000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 1
+map_Bump C:\\Users\\nothi\\OneDrive\\Рабочий стол\\Robot\\DefaultTextures\\DefaultMaterial_Normal_OpenGL.png
+map_Kd C:\\Users\\nothi\\OneDrive\\Рабочий стол\\Robot\\DefaultTextures\\DefaultMaterial_Base_Color.png
+map_Ke C:\\Users\\nothi\\OneDrive\\Рабочий стол\\Robot\\DefaultTextures\\DefaultMaterial_Emissive.png
+map_Ns C:\\Users\\nothi\\OneDrive\\Рабочий стол\\Robot\\DefaultTextures\\DefaultMaterial_Roughness.png
+refl C:\\Users\\nothi\\OneDrive\\Рабочий стол\\Robot\\DefaultTextures\\DefaultMaterial_Metallic.png

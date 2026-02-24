@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import type { Camera } from "three";
 import { Vector3 } from "three";
+import { CircularArea, isPositionInsideAnyArea } from "@/systems/spatial";
 
 export const PLAYER_EYE_HEIGHT = 1.6;
 export const PLAYER_MOVE_SPEED = 4;
@@ -11,6 +12,12 @@ export type MovementInput = {
   left: boolean;
   right: boolean;
   sprint: boolean;
+};
+
+export type MovementResult = {
+  position: Vector3;
+  isMoving: boolean;
+  isSprinting: boolean;
 };
 
 const KEY_TO_INPUT: Record<string, keyof MovementInput> = {
@@ -72,13 +79,18 @@ export function applyFirstPersonMovement(
   camera: Camera,
   input: MovementInput,
   deltaTime: number,
-) {
+  blockers: CircularArea[] = [],
+): MovementResult {
   camera.getWorldDirection(FORWARD);
   FORWARD.y = 0;
 
   if (FORWARD.lengthSq() === 0) {
     camera.position.y = PLAYER_EYE_HEIGHT;
-    return camera.position;
+    return {
+      position: camera.position,
+      isMoving: false,
+      isSprinting: false,
+    };
   }
 
   FORWARD.normalize();
@@ -102,13 +114,30 @@ export function applyFirstPersonMovement(
     STEP.sub(RIGHT);
   }
 
+  let isMoving = false;
+  let isSprinting = false;
+
   if (STEP.lengthSq() > 0) {
     const speed = input.sprint ? PLAYER_MOVE_SPEED * 1.5 : PLAYER_MOVE_SPEED;
     STEP.normalize();
-    camera.position.addScaledVector(STEP, speed * deltaTime);
+
+    const nextX = camera.position.x + STEP.x * speed * deltaTime;
+    const nextZ = camera.position.z + STEP.z * speed * deltaTime;
+    const blocked = isPositionInsideAnyArea(nextX, nextZ, blockers);
+
+    if (!blocked) {
+      camera.position.x = nextX;
+      camera.position.z = nextZ;
+      isMoving = true;
+      isSprinting = input.sprint;
+    }
   }
 
   camera.position.y = PLAYER_EYE_HEIGHT;
 
-  return camera.position;
+  return {
+    position: camera.position,
+    isMoving,
+    isSprinting,
+  };
 }
